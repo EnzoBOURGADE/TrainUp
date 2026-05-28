@@ -12,8 +12,6 @@ class WorkoutModel extends Model
     use DataTableTrait;
 
     protected $table            = 'workout';
-    protected $primaryKey       = 'id';
-    protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
@@ -45,6 +43,22 @@ class WorkoutModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function FindWorkoutById($id)
+    {
+        return $this
+            ->select('date, COUNT(*) as total_exercices')
+            ->where('id_program', $id)
+            ->groupBy('date')
+            ->orderBy('date', 'ASC')
+            ->findAll();
+    }
+
+    public function findWorkout($idProgram, $dateWorkout) {
+        return $this->where('id_program', $idProgram)
+            ->where('date', $dateWorkout)
+            ->first();
+    }
 
 
 
@@ -80,5 +94,13 @@ class WorkoutModel extends Model
             'group_by' => 'workout.date, workout.id_program, exercices.name, program.name',
             'with_deleted' => false,
         ];
+    }
+
+    public function deleteWorkout($idProgram, $dateWorkout)
+    {
+        $this->where('id_program', $idProgram)
+            ->where('date', $dateWorkout)
+            ->delete();
+        return $this->db->affectedRows() > 0;
     }
 }

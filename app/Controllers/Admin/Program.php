@@ -3,96 +3,62 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
-use App\Models\ProgramModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Program extends BaseController
 {
-    protected $model;
-
-    public function __construct()
-    {
-        $this->model = new ProgramModel();
-    }
-
     public function index()
     {
-        return $this->view('/admin/program/index');
+        return $this->view('/admin/program/index', ['test'=>'coucou']);
     }
 
-    public function create() {
-        helper('form');
-        $program = null;
-        $categoryProgram = Model('CategoryProgramModel')->findAll();
-        $users = Model('UserModel')->findAll();
-
-        return $this->view('/admin/program/form',
-            [
-                'program' => $program,
-                'categoriesProgram' => $categoryProgram,
-                'users' => $users
-            ]);
-    }
-
-
-    public function edit($id)
+    public function create()
     {
         helper('form');
-        $program = $this->model->find($id);
-        $user = model('UserModel')->findAll();
-        $categoriesProgram = model('CategoryProgramModel')->findAll();
-
-        if (!$program) {
-            $this->error('Programme introuvable');
-            return $this->redirect('admin/program');
-        }
-
-        return $this->view('/admin/program/form', [
-            'program' => $program,
-            'users' => $user,
-            'categoriesProgram' => $categoriesProgram,
-            'selectedUserId' => $program['id_user'] ?? null,
-            'selectedCategoryProgramId' => $program['id_cat'] ?? null,
-        ]);
+        return $this->view('/admin/program/form');
     }
 
-    public function save()
-    {
+    public function edit($id) {
+        helper('form');
+        $pm = Model('ProgramModel');
+        $program = $pm->getProgram($id);
+        return $this->view('/admin/program/form', ['program' => $program]);
+    }
+
+    public function save() {
         $data = $this->request->getPost();
-        $pm = model('ProgramModel');
-
+        $pm = Model('ProgramModel');
         if ($pm->save($data)) {
-            if (!empty($data['id'])) {
+            if (isset($data['id'])) {
+                $id = $data['id'];
                 $this->success('Programme bien modifié');
-                return $this->redirect('admin/program/' . $data['id']);
+            } else {
+                $id = $pm->getInsertID();
+                $this->success('Programme bien ajouté');
             }
-            $id = $pm->getInsertID();
-            $this->success('Programme bien ajouté');
-            return $this->redirect('admin/program/' . $id);
-
         } else {
-            foreach ($pm->errors() as $error) {
+            $id = '';
+            foreach($pm->errors() as $error) {
                 $this->error($error);
             }
-            return $this->redirect('admin/program');
         }
+        return $this->redirect('admin/program/' . $id);
     }
 
-    public function delete()
-    {
+    public function delete() {
         $id = $this->request->getPost('id');
-
-        if ($id) {
-            $this->model->delete($id);
-            return $this->response->setJSON([
+        $pm = Model('ProgramModel');
+        if ($pm->delete($id)) {
+            $response = [
                 'success' => true,
-                'message' => 'Programme supprimé avec succès'
-            ]);
+                'message' => 'Le programme à bien été supprimé'
+            ];
         } else {
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'ID manquant'
-            ]);
+            $response = ['success' => false];
+            foreach($pm->errors() as $error) {
+                $response['message'][] = $error;
+            }
         }
+        return $this->response->setJSON($response);
     }
 }

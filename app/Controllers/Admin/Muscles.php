@@ -16,8 +16,61 @@ class Muscles extends BaseController
 
     public function index()
     {
-        $data['muscles'] = $this->model->findAll();
-        return $this->view('/admin/muscles/index', $data);
+        return $this->view('/admin/muscles/index');
+    }
+
+    public function createOrEdit($id = "new")
+    {
+        helper('form');
+        if ($id == "new") {
+            return $this->view('/admin/muscles/form');
+        }
+
+        $muscle = $this->model->find($id);
+        if (!$muscle) {
+            $this->error('Muscle introuvable');
+            return $this->redirect('admin/muscles');
+        }
+        return $this->view('/admin/muscles/form', [
+            'muscles' => $muscle,
+        ]);
+    }
+
+
+
+    public function save()
+    {
+        $data = $this->request->getPost();
+        if ($this->model->save($data)) {
+            if (!empty($data['id'])) {
+                $this->success('Muscle bien modifié');
+            } else {
+                $this->success('Muscle bien ajouté');
+            }
+        } else {
+            foreach ($this->model->errors() as $error) {
+                $this->error($error);
+            }
+        }
+        return $this->redirect('admin/muscles/');
+    }
+
+    public function delete()
+    {
+        $id = $this->request->getPost('id');
+
+        if ($id) {
+            $this->model->delete($id);
+            return $this->response->setJSON([
+                'success' => true,
+                'message' => 'Muscles supprimé avec succès'
+            ]);
+        } else {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'ID manquant'
+            ]);
+        }
     }
 
     public function create() {
