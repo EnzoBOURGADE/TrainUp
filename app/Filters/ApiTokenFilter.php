@@ -25,37 +25,21 @@ class ApiTokenFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
-        $uri = service('uri');
-
-        if ($uri->getSegment(2) === 'auth' && $uri->getSegment(3) === 'login') {
-            return;
-        }
-
         $header = $request->getHeaderLine('Authorization');
-
-        if (!$header) {
-            return service('response')
-                ->setJSON(['error' => 'Missing Authorization header'])
-                ->setStatusCode(401);
+        if(!$header){
+             return service('response')->setJSON(['error' => 'Missing Authorization header'])->setStatusCode(401);
         }
 
-        if (preg_match('/Bearer\s(\S+)/', $header, $matches)) {
+        if(preg_match('/Bearer\s(\S+)/', $header, $matches)){
             $token = $matches[1];
-
             helper('token');
-
             if (validateToken($token)) {
                 return;
             }
-
-            return service('response')
-                ->setJSON(['error' => 'Invalid token', 'debug_token' => $token])
-                ->setStatusCode(401);
+            return service('response')->setJSON(['error' => 'Invalid token', 'debug_token' => $token])->setStatusCode(401);
         }
 
-        return service('response')
-            ->setJSON(['error' => 'Invalid Authorization format', 'header' => $header])
-            ->setStatusCode(401);
+        return service('response')->setJSON(['error' => 'Invalid Authorization format', 'header' => $header])->setStatusCode(401);
     }
 
     /**
