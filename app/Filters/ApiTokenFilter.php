@@ -25,9 +25,9 @@ class ApiTokenFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
-        $route = service('router')->getMatchedRoute();
+        $uri = service('uri');
 
-        if ($route === 'api/auth/login') {
+        if ($uri->getSegment(2) === 'auth' && $uri->getSegment(3) === 'login') {
             return;
         }
 
