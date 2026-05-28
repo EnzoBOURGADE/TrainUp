@@ -36,6 +36,20 @@ class Program extends ResourceController
     }
 
 
+    public function save()
+    {
+        $data = [
+            'name' => $this->request->getPost('name'),
+            'id_user' => $this->request->getPost('id_user'),
+            'id_cat' => $this->request->getPost('id_cat')
+        ];
+        $this->model->insert($data);
+        return $this->respond([
+            'success' => true,
+            'message' => 'Programme créé'
+        ]);
+    }
+
     public function create()
     {
         $data = $this->request->getPost();
