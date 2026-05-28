@@ -37,14 +37,17 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], function ($routes)
         $routes->post('delete', 'CategoryProgram::delete');
     });
 
+
     $routes->group('friends', ['filter' => 'apitoken'], function ($routes) {
+
+        $routes->get('user/(:num)', 'Friends::getFriendsByUser/$1');
+
         $routes->get('all', 'Friends::index');
         $routes->get('(:num)', 'Friends::show/$1');
         $routes->get('new', 'Friends::create');
         $routes->get('edit/(:num)', 'Friends::edit/$1');
         $routes->post('save', 'Friends::save');
         $routes->post('delete', 'Friends::delete');
-        $routes->get('user/(:num)', 'Friends::getFriendsByUser/$1');
     });
 
     $routes->group('friends-request', ['filter' => 'apitoken'], function ($routes) {
