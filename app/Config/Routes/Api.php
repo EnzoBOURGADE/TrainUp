@@ -43,7 +43,7 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], function ($routes)
         $routes->get('new', 'Friends::create');
         $routes->get('edit/(:num)', 'Friends::edit/$1');
         $routes->post('save', 'Friends::save');
-        $routes->delete('delete/(:num)', 'Friends::delete/$1');
+        $routes->post('delete', 'Friends::delete');
         $routes->get('user/(:num)', 'Friends::getFriendsByUser/$1');
     });
 
