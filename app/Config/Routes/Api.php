@@ -43,6 +43,7 @@ $routes->group('api', ['filter' => 'apitoken'], ['namespace' => 'App\Controllers
         $routes->get('(:num)', 'Friends::edit/$1');
         $routes->post('save', 'Friends::save');
         $routes->post('delete', 'Friends::delete');
+        $routes->get('user/(:num)', 'Friends::getFriendsByUser/$1');
     });
 
     $routes->group('friends-request', function ($routes) {
@@ -64,6 +65,7 @@ $routes->group('api', ['filter' => 'apitoken'], ['namespace' => 'App\Controllers
     });
 
     $routes->group('program', function ($routes) {
+        $routes->get('user/(:num)', 'Program::getProgramsByUser/$1');
         $routes->get('all', 'Program::index');
         $routes->get('(:num)', 'Program::show/$1');
         $routes->get('new', 'Program::create');

@@ -77,4 +77,21 @@ class Friends extends ResourceController
             return $this->failServerError($e->getMessage());
         }
     }
+
+
+    public function getFriendsByUser($id = null)
+    {
+        try {
+            $friends = $this->model
+                ->groupStart()
+                ->where('id_user_1', $id)
+                ->orWhere('id_user_2', $id)
+                ->groupEnd()
+                ->findAll();
+            return $this->respond($friends);
+
+        } catch (\Exception $e) {
+            return $this->failServerError($e->getMessage());
+        }
+    }
 }

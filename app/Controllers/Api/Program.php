@@ -77,4 +77,18 @@ class Program extends ResourceController
             return $this->failServerError($e->getMessage());
         }
     }
+
+    public function getProgramsByUser($id = null) {
+        try {
+            $programs = $this->model
+                ->groupStart()
+                ->where('id_user', $id)
+                ->groupEnd()
+                ->findAll();
+            return $this->respond($programs);
+
+        } catch (\Exception $e) {
+            return $this->failServerError($e->getMessage());
+        }
+    }
 }
