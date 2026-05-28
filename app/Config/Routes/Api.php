@@ -44,7 +44,7 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], function ($routes)
 
         $routes->get('all', 'Friends::index');
         $routes->get('(:num)', 'Friends::show/$1');
-        $routes->get('new', 'Friends::create');
+        $routes->post('new', 'Friends::create');
         $routes->get('edit/(:num)', 'Friends::edit/$1');
         $routes->post('save', 'Friends::save');
         $routes->post('delete/(:num)/(:num)', 'Friends::delete/$1/$2');
