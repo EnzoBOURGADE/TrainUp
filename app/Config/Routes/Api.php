@@ -69,12 +69,12 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], function ($routes)
     });
 
     $routes->group('program', ['filter' => 'apitoken'], function ($routes) {
+        $routes->post('save', 'Program::save');
         $routes->get('user/(:num)', 'Program::getProgramsByUser/$1');
         $routes->get('all', 'Program::index');
         $routes->get('(:num)', 'Program::show/$1');
         $routes->get('new', 'Program::create');
         $routes->get('edit/(:num)', 'Program::edit/$1');
-        $routes->post('save', 'Program::save');
         $routes->delete('delete/(:num)', 'Program::delete/$1');
     });
 
