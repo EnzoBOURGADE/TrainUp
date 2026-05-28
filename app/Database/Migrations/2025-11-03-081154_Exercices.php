@@ -25,7 +25,6 @@ class Exercices extends Migration
             'description' => [
                 'type' => 'TEXT',
                 'null' => false,
-                'unique' => true,
             ],
             'rest_time' => [
                 'type' => 'INT',
