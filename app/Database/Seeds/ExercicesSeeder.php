@@ -25,6 +25,7 @@ class ExercicesSeeder extends Seeder
             ],
             [
                 'name' => 'Squat',
+                'description' => 'Levé assis',
                 'rest_time' => 90,
                 'reps' => 12,
                 'nber_series' => 4,
