@@ -29,7 +29,10 @@ class Auth extends ResourceController
                 return $this->respond(['message' => 'Compte désactivé'], 401);
             }
             helper('token');
-            return $this->respond(['token' => generateToken($user->id)]);
+            return $this->respond([
+                'id_user' => $user->id,
+                'token' => generateToken($user->id)
+            ]);
         }
         catch (\Exception $e) {
             return $this->respond(['message' => $e->getMessage()], 500);
