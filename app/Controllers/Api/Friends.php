@@ -68,7 +68,7 @@ class Friends extends ResourceController
     public function delete($id1 = null, $id2 = null)
     {
         try {
-            $friendship = $this->model
+            $this->model
                 ->groupStart()
                 ->where('id_user_1', $id1)
                 ->where('id_user_2', $id2)
@@ -77,13 +77,9 @@ class Friends extends ResourceController
                 ->where('id_user_1', $id2)
                 ->where('id_user_2', $id1)
                 ->groupEnd()
-                ->first();
-            if (!$friendship) {
-                return $this->failNotFound("Amitié introuvable");
-            }
-            $this->model->delete($friendship['id']);
+                ->delete();
             return $this->respondDeleted([
-                'message' => "Amitié supprimée"
+                'message' => 'Amitié supprimée'
             ]);
         } catch (\Exception $e) {
             return $this->failServerError($e->getMessage());
