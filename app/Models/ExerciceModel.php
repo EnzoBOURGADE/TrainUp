@@ -18,7 +18,7 @@ class ExerciceModel extends Model
     protected $useSoftDeletes   = true;
     protected $useTimestamps    = true;
     protected $allowedFields    = [
-        'name', 'description', 'rest_time', 'reps', 'nber_series', 'time_series', 'id_cat', 'id_muscle'
+        'name', 'description', 'rest_time', 'reps', 'nber_series', 'time_series', 'id_cat', 'id_muscle', 'equipment'
     ];
 
 
@@ -27,7 +27,7 @@ class ExerciceModel extends Model
         return [
             'searchable_fields' => ['exercices.id', 'exercices.name', 'exercices.description',
                 'exercices.rest_time', 'exercices.reps', 'exercices.nber_series', 'exercices.time_series',
-                'categories.name', 'muscles.name'],
+                'categories.name', 'muscles.name', 'equipment.name'],
             'joins' => [
                 [
                     'table' => 'muscles',
@@ -38,9 +38,14 @@ class ExerciceModel extends Model
                     'table' => 'categories',
                     'condition' => 'categories.id = exercices.id_cat',
                     'type' => 'left'
+                ],
+                [
+                    'table' => 'equipment',
+                    'condition' => 'equipment.id = exercices.equipment',
+                    'type' => 'left'
                 ]
             ],
-            'select' => 'exercices.*, muscles.name as name_muscle, categories.name as name_cat',
+            'select' => 'exercices.*, muscles.name as name_muscle, categories.name as name_cat, equipment.name as name_equipment',
             'with_deleted' => false,
         ];
     }

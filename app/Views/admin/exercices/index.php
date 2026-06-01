@@ -20,6 +20,7 @@
                         <th>Temps de la série</th>
                         <th>Catégorie</th>
                         <th>Muscle</th>
+                        <th>Equipement</th>
                         <th>Actions</th>
                     </tr>
                     </thead>
@@ -55,13 +56,14 @@
                 { data: 'time_series' },
                 { data: 'name_cat' },
                 { data: 'name_muscle' },
+                { data: 'name_equipment'},
                 {
                     data: null,
                     orderable: false,
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?= base_url('/admin/exercices/') ?>${row.id}" class="btn btn-sm btn-warning" title="Modifier">
+                                <a href="<?= base_url('/admin/exercices/edit/') ?>${row.id}" class="btn btn-sm btn-warning" title="Modifier">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <span class="btn btn-sm btn-danger" title="Supprimer" onclick="deleteExercice(${row.id})">

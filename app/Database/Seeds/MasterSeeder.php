@@ -20,5 +20,6 @@ class MasterSeeder extends Seeder
         $this->call('WorkoutSeeder');
         $this->call('FriendsRequestSeeder');
         $this->call('FriendsSeeder');
+        $this->call('EquipmentCategorySeeder');
     }
 }

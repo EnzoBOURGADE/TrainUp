@@ -55,6 +55,11 @@
         "title": "Workout",
         "url": "/admin/workout",
         "icon": "<i class=\"nav-icon fa-solid fa-dumbbell\"></i>"
+      },
+      "Equipement sportif": {
+        "title": "Equipement sportif",
+        "url": "/admin/equipment",
+        "icon": "<i class=\"fa-solid fa-baseball-bat-ball\"></i>"
       }
     }
   },

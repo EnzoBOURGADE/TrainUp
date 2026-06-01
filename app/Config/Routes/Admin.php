@@ -47,6 +47,15 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
         $routes->get('delete/(:num)', 'Category::delete/$1');
     });
 
+    $routes->group('equipment', function ($routes) {
+        $routes->get('/', 'Equipment::index');
+        $routes->post('save', 'Equipment::save');
+        $routes->get('(:num)', 'Equipment::show/$1');
+        $routes->get('new', 'Equipment::createOrEdit');
+        $routes->get('edit/(:num)', 'Equipment::edit/$1');
+        $routes->delete('delete/(:num)', 'Equipment::delete/$1');
+    });
+
 
 
     $routes->group('category_program', function($routes) {
